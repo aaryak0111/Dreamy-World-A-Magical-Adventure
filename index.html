@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Dreamy World ✨ – A Little Adventure, A Big Dream</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game" aria-label="Dreamy World game"></canvas>
+
+  <div id="hud">
+    <div class="pill">⭐ <b id="score">0</b></div>
+    <div class="pill" id="lives"></div>
+    <div class="prog"><span id="lvlname">Level 1</span><div class="bar"><i id="bar"></i></div></div>
+    <button class="ibtn" id="btnSound" aria-label="Toggle sound">🔊</button>
+    <button class="ibtn" id="btnPause" aria-label="Pause">⏸</button>
+  </div>
+
+  <div id="touch">
+    <div><button data-k="l">◀</button><button data-k="r">▶</button></div>
+    <button data-k="j" class="jump">▲</button>
+  </div>
+
+  <section class="screen show" id="s-menu">
+    <div class="card hero">
+      <div class="logo"><span>Dreamy</span><span>World</span></div>
+      <p class="tag">A Little Adventure, A Big Dream.</p>
+      <button class="btn big" id="bPlay">Play</button>
+      <div class="row"><button class="btn soft" id="bLevels">Levels</button><button class="btn soft" id="bHow">How to play</button></div>
+      <p class="best">Best score <b id="bestMenu">0</b></p>
+    </div>
+  </section>
+
+  <section class="screen" id="s-levels"><div class="card">
+    <h2>Choose a dream</h2><div id="lvlgrid"></div>
+    <button class="btn soft" data-go="menu">Back</button></div></section>
+
+  <section class="screen" id="s-how"><div class="card">
+    <h2>How to play</h2>
+    <ul class="how">
+      <li><kbd>←</kbd><kbd>→</kbd> or <kbd>A</kbd><kbd>D</kbd> move</li>
+      <li><kbd>Space</kbd> or <kbd>↑</kbd> jump (hold for a higher jump)</li>
+      <li><kbd>P</kbd> pause</li>
+      <li>Collect stars, stomp slimes from above, dodge crystals and glowing orbs.</li>
+      <li>Reach the swirling portal to finish each level. Falling costs a heart.</li>
+      <li>On a phone, use the on-screen buttons.</li>
+    </ul>
+    <button class="btn" data-go="menu">Got it</button></div></section>
+
+  <section class="screen" id="s-pause"><div class="card">
+    <h2>Paused</h2><button class="btn big" id="bResume">Resume</button>
+    <div class="row"><button class="btn soft" id="bRestart">Restart level</button><button class="btn soft" id="bQuit">Main menu</button></div></div></section>
+
+  <section class="screen" id="s-clear"><div class="card">
+    <h2 id="clearTitle">Level complete!</h2>
+    <p class="stat" id="clearStats"></p><button class="btn big" id="bNext">Next level</button></div></section>
+
+  <section class="screen" id="s-over"><div class="card">
+    <h2>Dream faded…</h2><p class="stat" id="overStats"></p>
+    <div class="row"><button class="btn big" id="bRetry">Try again</button><button class="btn soft" data-go="menu">Main menu</button></div></div></section>
+
+  <section class="screen" id="s-win"><div class="card hero">
+    <h2 class="rainbow">You reached the Dream!</h2><p class="stat" id="winStats"></p>
+    <div class="row"><button class="btn big" id="bAgain">Play again</button><button class="btn soft" data-go="menu">Main menu</button></div></div></section>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
